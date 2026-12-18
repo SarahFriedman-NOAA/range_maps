@@ -11,8 +11,6 @@
 
 # prepping dataset for plotting
 g <- guide_species %>%
-  #  filter(species == "Lebbeus groenlandicus") %>%
-  filter(tax_group == "shrimp") %>%
   dplyr::select(phylum:species_code) %>%
   dplyr::left_join(catch, by = "species_code") %>%
   dplyr::select(
@@ -203,16 +201,11 @@ for (i in 1:nrow(g)) {
   if (!file.exists(paste0("output/", gg$tax_group[1], "/"))) {
     dir.create(paste0("output/old_", gg$tax_group[1], "/"), recursive = TRUE)
   }
-
+  
   if (save_output) {
-    pdf(paste0("output/", gg$tax_group[1], "_old/", gg$species_name[1], ".pdf"))
-    print(p) 
-    dev.off()
-    
-    x <- c(paste0(rep(c("dd", "dc", "h", "L"), each = 5), 1:5), "f", "s", "idigs", "idig", "gg")
-    rm(list = x)
-  } else {
+    pdf(paste0("output/", gg$family[1], "/", gg$species_name[1], ".pdf"))
+    # par(mar = c(0,0,0,0), oma = c(0,0,0,0), xaxs="i", yaxs="i")
+    # png(filename = paste0("output/", gg$family[1], "/", gg$species_name[1], ".png"),
+    #     width=4, height=3, units="in", bg = "transparent", res = 1200)
     print(p)
-  }
 }
-

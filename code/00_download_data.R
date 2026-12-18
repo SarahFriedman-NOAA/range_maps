@@ -7,8 +7,12 @@ locations <- c(
   "RACEBASE.CATCH",
   #"RACEBASE.SPECIES_CLASSIFICATION",
   
+<<<<<<< HEAD
   "GAP_PRODUCTS.TAXONOMIC_CLASSIFICATION",
   "GAP_PRODUCTS.TAXONOMIC_CHANGES",
+=======
+  "GAP_TAXONOMY.TAXONOMIC_CLASSIFICATION",
+>>>>>>> 08ea1cc (updating to pngs and making maps similar to invert guides)
   
   ## Race Data tables
   #"RACE_DATA.RACE_SPECIES_CODES",

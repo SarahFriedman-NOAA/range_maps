@@ -1,4 +1,4 @@
-# function to get species codes for everything within group
+# function to get species codes for everything within group; for inverts mainly
 get_group_codes <- function(group, rank, tax_table) {
   if(is.na(group)) return(NA)
   tt <- tax_table
@@ -104,7 +104,7 @@ make_contours <- function(data, ff = 10) {
 # world map to use for range plots
 world2 <- ggplot2::map_data("world2", wrap = c(40, 400)) %>%
   dplyr::filter(region %in% c("Russia", "USA", "Canada"))
-wrld2 <- sf::st_as_sf(map('world2', plot=F, fill=T)) 
+wrld2 <- sf::st_as_sf(maps::map('world2', plot=F, fill=T)) 
 
 
 # getting shape files for AK regions

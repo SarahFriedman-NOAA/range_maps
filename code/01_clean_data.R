@@ -19,18 +19,12 @@ haul <- readr::read_csv("data/oracle/racebase-haul.csv") %>%
   dplyr::filter(abundance_haul == "Y") %>%
   dplyr::select(cruisejoin:haul, start_latitude, start_longitude, depth = bottom_depth)
 
-# guide_species <- readxl::read_excel("../invert_species_info_2020.xlsx") %>%
-#   janitor::clean_names()
-guide_species <- readxl::read_excel("../invert_species_info_2020.xlsx") %>%
-  janitor::clean_names() 
+guide_species <- read_csv("../species_info.csv")
 
-taxonomic_classification <- readr::read_csv("data/oracle/gap_products-taxonomic_classification.csv") %>%
+species_codes <- read_csv("data/oracle/gap_taxonomy-taxonomic_classification.csv") %>%
   janitor::clean_names() %>%
-  dplyr::filter(survey_species == 1)
-
-species_codes <- taxonomic_classification %>%
-  dplyr::filter(id_rank == "species" & !grepl(rm_bits, species_name) | species_code %in% guide_species$species_code) %>%
-  dplyr::select(species_code, species_name, id_rank,
+  dplyr::filter(active == 1 & id_rank == "species" & !grepl(rm_bits, species_name) | species_code %in% guide_species$species_code) %>%
+  dplyr::select(species_code, species_name, 
                 family = family_taxon, order = order_taxon, class = class_taxon)
 
 
